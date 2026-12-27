@@ -74,7 +74,7 @@ It also separates **what counts as spending** from what doesn't:
 
 ## Install on your phone
 
-**APK:** [`SpendLens-1.0-debug.apk`](https://github.com/Wizz-ard/spendlens/releases/latest) — or use `~/Downloads/SpendLens-1.0-debug.apk` if you received it alongside this repo.
+**Download:** grab `SpendLens-1.0-debug.apk` from the [latest release](https://github.com/Ashishranjan980/spendlens/releases/latest).
 
 Requirements: **Android 8.0 (API 26) or newer.**
 
