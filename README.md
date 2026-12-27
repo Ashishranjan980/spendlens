@@ -81,12 +81,16 @@ Requirements: **Android 8.0 (API 26) or newer.**
 ### Option A — install on the phone directly
 1. Copy `SpendLens-1.0-debug.apk` to your phone (or download it from the GitHub release).
 2. Tap the APK. Android will ask to allow **"Install unknown apps"** for the app you opened it from (Files / Chrome). Allow it, then tap **Install**.
-3. If Play Protect shows a warning (it does for sideloaded debug builds), choose **Install anyway**.
+3. **If Play Protect blocks the install** with *"App blocked to protect your device"* / *"This app can request access to sensitive data…"* — this is expected. It happens because the APK comes from outside Google Play and asks for SMS access, not because anything is wrong with the build (the app has no `INTERNET` permission). If an option is offered, tap **More details → Install anyway** (or **Install without scanning**), or scan the app and continue. You do **not** need to turn Play Protect off globally.
+4. If your phone hard-blocks it with no *Install anyway* option (e.g. **Advanced Protection** mode), use Option B or install on a phone without that mode. Installing a different APK signature or renaming the app will not remove the block.
+
+> Why this happens: Android's Play Protect financial-fraud protection blocks unverified apps from browsers/messaging apps that request SMS or notification access. Only a Google Play-signed listing (or an accepted Play Protect appeal) removes that for ordinary users. A Play release is planned for later; v1.0 is sideload-only.
 
 ### Option B — with adb from a computer
 ```bash
 adb install -r SpendLens-1.0-debug.apk
 ```
+ADB installs are not subject to the Play Protect browser/messaging block.
 
 ### First run
 1. **Onboarding** explains what SpendLens reads, then tap **Allow SMS access** and accept the SMS permission. Optionally tap **Enable** for notification access (Settings → Notification access → turn on SpendLens) for cleaner merchant names — bank SMS alone is enough to start.
@@ -171,7 +175,8 @@ Uninstalling the app deletes all data, and because `allowBackup="false"` is set,
 
 ## Limitations (good to know)
 
-- **Sideload only.** Google Play restricts `READ_SMS`/`RECEIVE_SMS` to apps that are the device's default SMS handler, so this is distributed as an APK for personal use.
+- **Sideload only for now.** Play Protect can block sideloaded APKs that request SMS (`READ_SMS`/`RECEIVE_SMS`). Google Play policy does allow SMS access for **"SMS-based money management"** (budget apps) through the Permissions Declaration Form, so a Play Store listing is the planned route to warning-free installs for ordinary users.
+- **Android developer verification (from 2027).** Unregistered apps may no longer install normally on certified Android phones as verification rolls out globally; this package is not yet registered. Until then, sideloading works as described above.
 - **The parsers are pattern-based.** They cover common Indian bank alert formats and major UPI apps, but a bank that words alerts very differently may be missed. If a payment is missing, check that the original SMS has an amount and a debit/credit word and came from a bank sender.
 - **Cash is invisible.** SpendLens only sees SMS/notifications, so add cash expenses by hand.
 - **Notification access is optional and best-effort.** Android may stop or delay notification listeners in the background; bank SMS remains the primary capture path. Dedupe keeps both sources from double-counting.
