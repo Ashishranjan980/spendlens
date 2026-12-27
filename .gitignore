@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+**/build/
+
+# Local machine configuration
+local.properties
+
+# IDE / editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+
+# Native / profiling
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Signing secrets
+*.jks
+*.keystore
+keystore.properties
+
+# Build outputs
+*.apk
+*.aab
+*.ap_
+dist/
